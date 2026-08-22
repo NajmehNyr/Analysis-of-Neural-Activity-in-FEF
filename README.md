@@ -1,7 +1,7 @@
 # Analysis of Neural Activity in FEF
 
 This repository contains the MATLAB Live Script and supporting code used to analyze and visualize LFP and spike data from a single session reported in:
-Mohammad-Reza A Dehaqani, Abdol-Hossein Vahabie, Mohammadbagher Parsa, Behrad Noudoost, Alireza Soltani, Selective Changes in Noise Correlations Contribute to an Enhanced Representation of Saccadic Targets in Prefrontal Neuronal Ensembles, Cerebral Cortex, Volume 28, Issue 8, August 2018, Pages 3046–3063, https://doi.org/10.1093/cercor/bhy141
+> Mohammad-Reza A Dehaqani, Abdol-Hossein Vahabie, Mohammadbagher Parsa, Behrad Noudoost, Alireza Soltani, Selective Changes in Noise Correlations Contribute to an Enhanced Representation of Saccadic Targets in Prefrontal Neuronal Ensembles, Cerebral Cortex, Volume 28, Issue 8, August 2018, Pages 3046–3063, https://doi.org/10.1093/cercor/bhy141
 
 ## Important note about the data
 - The raw/session dataset used for the analyses is NOT included in this repository and is not uploaded here. The analysis is implemented as a MATLAB Live Script (`analysis.mlx`) and includes saved output cells and exported figures — so anyone who downloads the repository and opens `analysis.mlx` in MATLAB's Live Editor can inspect the computed results and figures. Re-running the analysis locally requires the original session data (not provided).
