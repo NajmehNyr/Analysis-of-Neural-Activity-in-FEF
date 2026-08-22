@@ -28,7 +28,7 @@ Mohammad-Reza A Dehaqani, Abdol-Hossein Vahabie, Mohammadbagher Parsa, Behrad No
 - Compute PSTHs per neuron and condition by averaging smoothed rate traces across trials. The repository includes PSTHs for the top 4 distinct-response neurons; an example is shown below.
 
 Example PSTH (one example from the top-4 distinct-response neurons)
-![PSTH — neuron 6, radius 1](https://github.com/NajmehNayyer/Analysis-of-Neural-Activity-in-FEF/blob/main/output-plots/psth_neuron-6_radius-1.png)
+![PSTH — neuron 6, radius 1](https://github.com/NajmehNayyer/Analysis-of-Neural-Activity-in-FEF/blob/main/output-plots/psth_neuron-4_radius-1.png)
 
 ### Information-theoretic analyses
 - Use `mutualinformationx.m` to compute mutual information (MI) between neural responses and experimental conditions across time windows. MI results are summarized and visualized (see `output-plots/mi_*`).
