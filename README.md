@@ -16,9 +16,8 @@ Mohammad-Reza A Dehaqani, Abdol-Hossein Vahabie, Mohammadbagher Parsa, Behrad No
 ## Methods (with example figures inserted)
 
 ### Preprocessing and trial alignment
-- Load session variables (spike times, LFP traces, behavioral and event timestamps).
-- Align neural signals (spikes and LFP) to task events (e.g., preparatory cue, target onset) to form trial-by-trial matrices.
-- LFP pre-processing includes bandpass / notch filters and basic artifact detection (see script for filter bands and thresholds). Processed LFP is used for power and spectral estimates.
+- Load session variables (spike times, LFP traces, and event timestamps).
+- Align neural signals (spikes and LFP) to task event (target onset).
 
 ### Spike-rate estimation and smoothing
 - Convert spike times into binned spike-count matrices across trials and time.
@@ -31,7 +30,7 @@ Example PSTH (one example from the top-4 distinct-response neurons)
 ![PSTH — neuron 6, radius 1](https://github.com/NajmehNayyer/Analysis-of-Neural-Activity-in-FEF/blob/main/output-plots/psth_neuron-4_radius-1.png)
 
 ### Information-theoretic analyses
-- Use `mutualinformationx.m` to compute mutual information (MI) between neural responses and experimental conditions across time windows. MI results are summarized and visualized (see `output-plots/mi_*`).
+- Use `mutualinformationx.m` to compute mutual information (MI) between neural responses and experimental conditions (angles) across time windows. MI results are summarized and visualized (see `output-plots/mi_*`).
 
 Mutual information — three plots in a row (prep, target, correlation)
 <table>
@@ -52,8 +51,7 @@ Mutual information — three plots in a row (prep, target, correlation)
 </table>
 
 ### Discriminability / AUC (ROC)
-- For each neuron and epoch, compute ROC-based discriminability (AUC) between two conditions of interest. The three AUC figures below show (left) preparatory-epoch AUC, (middle) target-epoch AUC, and (right) correlation/relationship of AUC values across epochs or neurons.
-- These plots summarize which neurons best separate conditions in each epoch and how discriminability changes across epochs.
+- For each neuron and epoch, compute ROC-based discriminability (AUC) between two conditions of interest (radius 1 & 2). The three AUC figures below show (left) preparatory-epoch AUC, (middle) target-epoch AUC, and (right) correlation/relationship of AUC values across epochs or neurons.
 
 AUC — three plots in a row (prep, target, correlation)
 <table>
@@ -74,14 +72,14 @@ AUC — three plots in a row (prep, target, correlation)
 </table>
 
 ### Decoding
-- Train a decoder (classifier) on neural features (firing rates, band power, or combined features) to predict task labels. Performance is compared to shuffled/dummy baselines (see `output-plots/decoder_vs_dummy.png`).
+- Train a decoder (classifier) on neural features (firing rates) to predict task angles. Performance is compared to shuffled/dummy baselines (see `output-plots/decoder_vs_dummy.png`).
 - Cross-validation and performance metrics are implemented inside `analysis.mlx`; consult the script for the exact classifier and CV scheme.
 
 Decoder — decoder vs dummy baseline
 ![Decoder vs Dummy](https://github.com/NajmehNayyer/Analysis-of-Neural-Activity-in-FEF/blob/main/output-plots/decoder_vs_dummy.png)
 
 ### Power / spectral analyses
-- Estimate LFP power in chosen frequency bands (or time-frequency) for task epochs.
+- Estimate LFP power using multitaper.
 - The two stacked power plots below illustrate power during (top) preparatory epoch and (bottom) target epoch; compare across conditions as in the script.
 
 <p align="center">
@@ -91,7 +89,6 @@ Decoder — decoder vs dummy baseline
 ## Running locally
 - The original session data are not included here. Opening `analysis.mlx` in MATLAB's Live Editor will show the saved output cells and exported figures so readers can inspect results without the raw data.
 - To re-run the analysis you will need to supply the original session files in the locations expected by the script; then run the live script sections.
-- Requirements: MATLAB (Live Editor). Optional toolboxes used for spectral analysis or classifiers will be mentioned in the script header comments if required.
 
 ## Attribution of helper functions
 - The functions in `function/` (for example `mutualinformationx.m` and `ndass_smooth.m`) were not authored by me — they are included as helper utilities. See the function source headers for original authorship and licensing/citation information.
