@@ -89,11 +89,6 @@ Decoder — decoder vs dummy baseline
   LFP power — preparatory epoch
 </p>
 
-<p align="center">
-  <img src="https://github.com/NajmehNayyer/Analysis-of-Neural-Activity-in-FEF/blob/main/output-plots/power_target.png" alt="Power - target" width="600"><br>
-  LFP power — target epoch
-</p>
-
 ## Running locally
 - The original session data are not included here. Opening `analysis.mlx` in MATLAB's Live Editor will show the saved output cells and exported figures so readers can inspect results without the raw data.
 - To re-run the analysis you will need to supply the original session files in the locations expected by the script; then run the live script sections.
